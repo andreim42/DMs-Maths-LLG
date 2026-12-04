@@ -11,7 +11,7 @@
 = #olympiades #h(0.5em) La couleur des nombres
 
 ===
-Par évidence, les entiers pair sont bleus et les entiers impairs sont rouges. $2016$ est donc bleu.
+Par évidence (ou magie, je ne sais pas trop), les entiers pair sont bleus et les entiers impairs sont rouges. $2016$ est donc bleu.
 
 ===
 De même, si $n$ est pair, alors $x+n$ est de la même couleur que $x$, sinon, $x+n$ est de la couleur inverse.
@@ -54,16 +54,21 @@ Donc $235/68$ est bleu.
 
 ===
 #etapes-algo(
-  columns: (auto, 1.5cm, 1.5cm, 1.5cm, 1.5cm, 1.5cm),
+  columns: (auto, 1.5cm, 1.5cm, 1.5cm, 1.5cm),
   
-  [*Étape*], [*$a$*], [*$b$*], [*$c$*], [*$q$*], [*$r$*],
+  [*Étape*], [*$a$*], [*$b$*], [*$c$*], [*$q$*],
   
-  [Initialisation], [$235$], [$68$], [$0$], [$0$], [$0$],
-  [Itération n°1], [$68$], [$31$], [$3$], [$3$], [$31$],
-  [Itération n°2], [$31$], [$6$], [$5$], [$2$], [$6$], 
-  [Itération n°3], [$6$], [$1$], [$10$], [$5$], [$1$], 
-  [Itération n°4], [$1$], [$0$], [$10$], [$-$], [$0$], 
+  [Initialisation], [$235$], [$68$], [$0$], [$-$], 
+  [Itération n°1], [$68$], [$31$], [$3$], [$3$], 
+  [Itération n°2], [$31$], [$6$], [$5$], [$2$],  
+  [Itération n°3], [$6$], [$1$], [$10$], [$5$], 
+  [Itération n°4], [$1$], [$0$], [$10$], [$6$],  
 )
+_(Note: La colonne *$r$* n'est pas incluse car elle est égale à *$b$*)_
+
+L'algorithme calcule à chaque fois le quotient de la division euclidienne de *$a$* et *$b$*.
+Il inverse ensuite la fraction : *$a$* prend la valeur de *$b$* et *$b$* prend la valeur du reste, de manière à avoir toujours une fraction supérieure à $1$.
+
 ===
 $
 1515/1789 &= 1/(1789/1515) \
