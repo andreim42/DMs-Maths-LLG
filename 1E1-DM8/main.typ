@@ -1,4 +1,4 @@
-#import "../templates/dm.typ": dm, olympiades, etapes-algo, code
+#import "../templates/dm.typ": dm, olympiades, etapes-algo, code, int
 
 #dm(
   titre: "Divers",
@@ -124,19 +124,188 @@ Donc $cal(P)(n + 1)$ est vraie.
 ===
 Déterminons la somme $S_n$ des éléments de la liste $L_n$ pour $n in NN^*$.
 
-Montrons que pour tout $n in NN^*$, $S_(n + 1) = 3 times S_n - 2$
+Montrons que pour tout $n in NN^*$, $S_(n + 1) = 3 S_n - 2$.
 
+Soit $n in NN^*$, on note les éléments de $L_n$ par la suite $(a_n)_(n in NN)$.
+
+On remarque que pour $L_(n + 1) = [a_1, #text[*$a_1 + a_2$*], a_2, #text[*$a_2 + a_3$*], dots, a_(n - 1), #text[*$a_(n - 1) + a_n$*], a_n]$,
+
+on peut écrire $S_(n + 1) = (a_1 + a_2 + dots + a_n) + (a_1 + a_2) + (a_2 + a_3) + dots + (a_(n - 1) + a_n)$
+
+par téléscopage, on a $S_(n + 1) = (a_1 + a_2 + dots + a_n) + 2(a_1 + a_2 + dots + a_n) - (a_1 + a_n)$
+
+Or, $S_n = a_1 + a_2 + dots + a_n$, donc $S_(n + 1) = 3S_n - (1 + 1) = 3S_n - 2$ car $a_1 = a_n = 2$ pour tout $n in NN^*$.
+
+On a $S_1 = 2$ et $S_(n + 1) = 3S_n - 2$
+
+Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$S_n = 3^(n - 1) + 1$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$, on a $L_1 = [1, 1]$ donc $S_1 = 2 = 3^0 + 1$. Donc $cal(P)(1)$ est vraie.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
+
+On a que $S_(n + 1) = 3 S_n - 2 =^"hr" 3(3^(n - 1) + 1) - 2 = 3^n + 3 - 2 = 3^n + 1$. Donc $cal(P)(n + 1)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*$, $S_n = 3^(n - 1) + 1$, par le principe de récurrence.
 
 ===
+====
+Soit $M_n$ le maximum de la liste $L_n$ pour $n in NN^*$
+On pose $M_0 = 1$.
+
+Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "Pour tout $(a, b) in L_(n)$ avec $a, b$ consécutifs, $a + b <= M_(n-1) + M_n$ et il existe deux entiers consécutifs dans $L_(n)$ qui forment la paire ${M_(n - 1), M_n}$".
+Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$, on a $L_1 = [1, 1]$ et $L_2 = [1, 2, 1]$, donc on a $M_(n - 1) = 1$ et $M_n = 1$, on trouve bien la paire ${1, 1}$ dans $L_1$ et $1 + 1 <= 1 + 1$.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
+
+Par hypothèse de récurrence, on sait que pour tout $(a, b) in L_n$ avec $a, b$ consécutifs, on a $a + b <= M_(n - 1) + M_n$ et qu'il existe deux entiers consécutifs dans $L_n$ qui forment la paire ${M_(n - 1), M_n}$.
+
+Notons les éléments de $L_n$ par la suite entière $(a_n)_(n in NN^*)$.
+Sans perte de généralité, supposons que la paire ${M_(n-1), M_n}$ est formé au rang $k$ et $k + 1$ de manière à ce que $a_k = M_n$ et $a_(k + 1) = M_(n + 1)$ (l'ordre n'est pas important ici).
+On a donc : $L_n = [a_1, a_2, dots, a_k, a_(k + 1), dots, a_n]$.
+
+On a donc que $forall i in int(0, n - 1), a_i + a_(i+1) <= M_(n-1) + M_n = a_k + a_(k + 1)$
+
+On a aussi que $L_(n+1) = [a_1, a_1 + a_2, a_2, dots, a_k, a_k + a_(k+1), a_(k + 1), dots, a_(n-1) + a_n, a_n]$.
+
+Or, $forall i in int(1, n - 1), a_i + a_(i+1) <= a_k + a_(k + 1)$ et puisque $(a_n)_(n in NN^*)$ est une suite entière on a aussi $forall i in int(0, n - 1), a_i <= a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
+
+Donc $M_(n + 1) = a_k + a_(k + 1) = M_n + M_(n+1)$ (et $M_n = a_k$).
+
+Or, toute paire d'éléments consécutifs dans $L_(n + 1)$ est soit de la forme $(a_i, a_i + a_(i + 1))$, soit de la forme $(a_i + a_(i + 1), a_(i + 1))$ avec $i in int(1, n - 1)$.
+
+Pour $i in int(1, n - 1)$, on a $forall j in int(1, n), a_j <= M_n$ et $a_i + a_(i + 1) <= M_(n - 1) + M_n = M_(n + 1)$, la somme des deux éléments d'une telle paire vaut donc au plus $M_n + M_(n + 1)$.
+
+De plus, les termes $a_k$ et $a_k + a_(k + 1)$ sont consécutifs dans $L_(n + 1)$ et forment bien la paire ${M_n, M_(n + 1)}$.
+
+Donc $cal(P)(n + 1)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*$, le majorant de $L_(n + 1)$ est $M_(n - 1) + M_n$ et est atteint,
+donc $M_(n + 1) = M_n + M_(n - 1)$ ($star$).
 
 ====
+Soit $phi = (1 + sqrt(5))/2$ et $overline(phi) = (1 + sqrt(5))/2$.
+Soit $a, b in RR$. Soit la suite $(u_n)_(n in NN^*)$ de terme général $u_n = a phi^n + b overline(phi)^n$.
+
+Démontrons que pour tout $n in NN^*$, on a $u_(n + 2) = u_(n + 1) + u_n$.
+
+On a $u_1 = a phi + b overline(phi)$ et $u_2 = a phi^2 + b overline(phi)^2$.
+
+Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$u_(n + 2) = u_(n + 1) + u_n$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$, d'une part on a :
+
+$
+u_3 &= a phi^3 + b overline(phi)^3 \
+&= a((1 + sqrt(5))/2)^3 + b((1 - sqrt(5))/2)^3 \
+&= a((1 + 3sqrt(5) + 15 + 5sqrt(5))/8) + b((1 - 3sqrt(5) + 15 - 5sqrt(5))/8) \
+&= a((16 + 8sqrt(5))/8) + b((16 - 8sqrt(5))/8) \
+&= a(2 + sqrt(5)) + b(2 - sqrt(5)) \
+$. 
+
+De plus,
+$
+u_1 + u_2 &= a phi + b overline(phi) + a phi^2 + b overline(phi)^2 \
+&= a phi (phi + 1) + b overline(phi)(overline(phi) + 1) \
+&= a((1+sqrt(5))/2)((1+sqrt(5))/2+1) + b((1-sqrt(5))/2)((1-sqrt(5))/2+1) \
+&= a ((1+sqrt(5))(3+sqrt(5)))/4 + b ((1-sqrt(5))(3-sqrt(5)))/4 \
+&= a (3 + sqrt(5) + 3sqrt(5) + 5)/4 + b (3 - sqrt(5) - 3sqrt(5) + 5)/4 \
+&= a (8 + 4sqrt(5))/4 + b (8 - 4sqrt(5))/4 \
+&= a (2 + sqrt(5)) + b (2 - sqrt(5)) \
+&= u_3 \
+$
+
+Donc $cal(P)(1)$ est vraie.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
+
+On remarque que :
+$
+phi^2 = ((1 + sqrt(5))/2)^2 = (1 + 2sqrt(5) + 5)/4 = (6 + 2sqrt(5))/4 = (3 + sqrt(5))/2 = (1 + sqrt(5))/2 + 1 = phi + 1
+$
+et de même :
+$
+overline(phi)^2 = ((1 - sqrt(5))/2)^2 = (6 - 2sqrt(5))/4 = (3 - sqrt(5))/2 = (1 - sqrt(5))/2 + 1 = overline(phi) + 1
+$
+
+On a donc :
+$
+u_(n + 3) &= a phi^(n + 3) + b overline(phi)^(n + 3) \
+&= a phi^(n + 1) phi^2 + b overline(phi)^(n + 1) overline(phi)^2 \
+&= a phi^(n + 1) (phi + 1) + b overline(phi)^(n + 1) (overline(phi) + 1) \
+&= a phi^(n + 2) + a phi^(n + 1) + b overline(phi)^(n + 2) + b overline(phi)^(n + 1) \
+&= (a phi^(n + 2) + b overline(phi)^(n + 2)) + (a phi^(n + 1) + b overline(phi)^(n + 1)) \
+&= u_(n + 2) + u_(n + 1)
+$
+
+Donc $cal(P)(n + 1)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*, u_(n + 2) = u_(n + 1) + u_n$.
+
+Donc pour tous $a, b in RR$ la suite $(u_n)_(n in NN^*)$ vérifie la relation du ($star$).
 
 ====
+Soient $a, b in RR$. On a :
+
+$
+cases(
+  u_1 = 1,
+  u_2 = 2
+)
+&<==> cases(
+  a phi + b overline(phi) = 1,
+  a phi^2 + b overline(phi)^2 = 2
+) \
+&<==> cases(
+  a phi + b overline(phi) = 1 &#h(3em) L_1,
+  a (phi + 1) + b (overline(phi) + 1) = a phi + a + b overline(phi) + b = 2 &#h(3em) L_2
+) \
+&<==> cases(
+  a phi + b overline(phi) = 1 &#h(16.3em) L_1,
+  a + b = 1 &#h(16.3em) L_2 <- L_2 - L_1
+) \
+&<==> cases(
+  a (1 + sqrt(5))/2 + b (1 - sqrt(5))/2 = 1,
+  a + b = 1
+) \
+&<==> cases(
+  a + b + (a - b) sqrt(5) = 2,
+  a + b = 1
+) \
+&<==> cases(
+  a - b = 1/sqrt(5),
+  a + b = 1
+) \
+&<==> cases(
+  a = b + 1/sqrt(5),
+  b + 1/sqrt(5) + b = 1
+) \
+&<==> cases(
+  a = b + 1/sqrt(5),
+  b = (1 - 1/sqrt(5))/2
+) \
+&<==> cases(
+  a = (sqrt(5) - 1)/(2sqrt(5)) + 1/sqrt(5),
+  b = (sqrt(5) - 1)/(2sqrt(5))
+) \
+&<==> cases(
+  a = (sqrt(5) + 1)/(2sqrt(5)) = (5 + sqrt(5))/2,
+  b = (sqrt(5) - 1)/(2sqrt(5)) = (5 - sqrt(5))/2
+) \
+$
+
+Donc $S = {((5 + sqrt(5))/2, (5 - sqrt(5))/2)}$.
 
 ====
+On traitera ici de la suite $(u_n)_(n in NN^*)$ de terme général $u_n = ((5 + sqrt(5))/2) phi^n + ((5 - sqrt(5))/2) overline(phi)^n$.
+
+Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$u_n = M_n$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$
 
 ===
-
 ====
 Voici une fonction BinL(n) qui renvoie la liste $L'_n$
 
@@ -150,5 +319,10 @@ $S'_n$ représente le nombre d'entiers impairs dans la liste $L_n$.
 ====
 $S'_n = (2^n-(-1)^n)/3+1$ (trouvé par brute force intensif: de + en + --> 2 au carré, augmente 1fois sur 2 --> (-1) au carré, divise par 3 sinon ca marche pas )
 
+#align(center + bottom)[*Merci pour la lecture de ce devoir !*]
+
+#align(center + bottom)[
+L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
+]
 
 ]
