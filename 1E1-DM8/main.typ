@@ -11,7 +11,7 @@
 = #olympiades #h(0.5em) La couleur des nombres
 
 ===
-Par évidence, les entiers pair sont bleus et les entiers impairs sont rouges. $2016$ est donc bleu.
+Par récurrence immédiate, les entiers pair sont bleus et les entiers impairs sont rouges. $2016$ est donc bleu.
 
 ===
 De même,  si $n$ est pair, alors $x+n$ est de la même couleur que $x$, sinon, $x+n$ est de la couleur inverse.
@@ -170,7 +170,9 @@ On a donc que $forall i in int(0, n - 1), a_i + a_(i+1) <= M_(n-1) + M_n = a_k +
 
 On a aussi que $L_(n+1) = [a_1, a_1 + a_2, a_2, dots, a_k, a_k + a_(k+1), a_(k + 1), dots, a_(n-1) + a_n, a_n]$.
 
-Or, $forall i in int(1, n - 1), a_i + a_(i+1) <= a_k + a_(k + 1)$ et puisque $(a_n)_(n in NN^*)$ est une suite entière on a aussi $forall i in int(0, n - 1), a_i <= a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
+Or, $forall i in int(1, n - 1), a_i + a_(i+1) <= a_k + a_(k + 1)$ et puisque $(a_n)_(n in NN^*)$ est une suite entière.
+
+On a aussi que $forall i in int(0, n - 1), a_i <= a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
 
 Donc $M_(n + 1) = a_k + a_(k + 1) = M_n + M_(n+1)$ (et $M_n = a_k$).
 
@@ -182,7 +184,7 @@ De plus, les termes $a_k$ et $a_k + a_(k + 1)$ sont consécutifs dans $L_(n + 1)
 
 Donc $cal(P)(n + 1)$ est vraie.
 
-- Conclusion : pour tout $n in NN^*$, le majorant de $L_(n + 1)$ est $M_(n - 1) + M_n$ et est atteint,
+- Conclusion : pour tout $n in NN^*$, le majorant de $L_(n + 1)$ est $M_(n - 1) + M_n$ et est atteint par le principe de récurrence,
 donc $M_(n + 1) = M_n + M_(n - 1)$ ($star$).
 
 ====
@@ -242,7 +244,7 @@ $
 
 Donc $cal(P)(n + 1)$ est vraie.
 
-- Conclusion : pour tout $n in NN^*, u_(n + 2) = u_(n + 1) + u_n$.
+- Conclusion : pour tout $n in NN^*, u_(n + 2) = u_(n + 1) + u_n$ par le principe de récurrence.
 
 Donc pour tous $a, b in RR$ la suite $(u_n)_(n in NN^*)$ vérifie la relation du ($star$).
 
@@ -303,7 +305,17 @@ On traitera ici de la suite $(u_n)_(n in NN^*)$ de terme général $u_n = ((5 + 
 
 Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$u_n = M_n$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
 
-- Initialisation : Pour $n = 1$
+- Initialisation : Pour $n = 1$, on a $u_1 = 1$ d'après la *c)*. Or, $L_1 = [1, 1]$ donc $M_1 = 1$, d'où $u_1 = M_1$.
+
+Pour $n = 2$, on a $u_2 = 2$ d'après la *c)*. Or, $L_2 = [1, 2, 1]$ donc $M_2 = 2$, d'où $u_2 = M_2$.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ et $cal(P)(n + 1)$ sont vraies. Montrons que $cal(P)(n + 2)$ est vraie.
+
+On a $u_(n + 2) = u_(n + 1) + u_n$ d'après la *b)*. Donc $u_(n + 2) =^#text[hr] M_(n + 1) + M_n = M_(n + 2)$ d'après la *a)* (relation $star$).
+
+Donc $cal(P)(n + 2)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*, u_n = M_n$ par le principe de récurrence.
 
 ===
 ====
@@ -314,10 +326,60 @@ Voici une fonction BinL(n) qui renvoie la liste $L'_n$
 ]
 
 ====
-$S'_n$ représente le nombre d'entiers impairs dans la liste $L_n$.
+$S'_n$ représente le nombre de $1$ dans la liste $L_n$. En effet, l'opération $xor$ n'est défini que sur ${0, 1}$ et a des valeurs dans ${0, 1}$. Donc seuls les $1$ comptent pour le calcul de la somme.
 
 ====
-$S'_n = (2^n-(-1)^n)/3+1$ (trouvé par brute force intensif: de + en + --> 2 au carré, augmente 1fois sur 2 --> (-1) au carré, divise par 3 sinon ca marche pas )
+Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$S'_(n + 1) = (2^n + 2(-1)^n + 3S'_n)/3$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$, on a $L'_1 = [1, 1]$ donc $S'_1 = 2$. Donc $(2^1 + 2(-1) + 3 times 2)/3 = 2$ De plus $L'_2 = [1, 0, 1]$ donc $S'_2 = 2 = (2^1 + 2(-1) + 3 times 2)/3$. Donc $cal(P)(1)$ est vraie.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
+
+D'après le *3.b* (la preuve reste la même pour l'opération binaire car seul la valeur des éléments change mais pas leur nombre), $N_n = 2^(n - 1) + 1$.
+
+Donc, d'après la *6.b*, le nombre de zéros dans $L'_n$ vaut $N_0 = N_n - S'_n = 2^(n - 1) + 1 - S'_n$ puisque $S'_n$ représente le nombre de $1$ et que notre liste prend des valeurs dans ${0, 1}$.
+
+On sait qu'un $1$ ne peut être engendré que par un $1$ et un $0$ (ou un $0$ et un $1$). De plus, il n'existera aucun rang $n$ où on trouvera dans $L'_n$ un couple d'entiers consécutifs $(0, 0)$, puisque $L'_1 = [1, 1]$ et qu'un $0$ n'est inséré qu'entre deux $1$ identiques (puisque $1 xor 1 = 0$), alors que les extrémités de $L'_n$ valent toujours $1$.
+
+Donc, dans une liste $L'_(n + 1)$ tous les $0$ engendreront *deux* $1$ (car il n'y a pas de couple $(0, 0)$ à gauche mais aussi à droite), donc $S'_(n + 1) = S'_n + 2N_0 = S'_n + 2(2^(n - 1) + 1 - S'_n) = 2^n + 2 - S'_n$.
+
+Or, par hypothèse de récurrence, $S'_(n + 1) = (2^n + 2(-1)^n + 3S'_n)/3$, donc :
+$
+3S'_(n + 1) &= 2^n + 2(-1)^n + 3(2^n + 2 - S'_(n + 1)) \
+6S'_(n + 1) &= 4 times 2^n + 2(-1)^n + 6 \
+3S'_(n + 1) &= 2^(n + 1) + (-1)^n + 3
+$
+
+Ainsi,
+$
+S'_(n + 2) &= 2^(n + 1) + 2 - S'_(n + 1) \
+&= (3 times 2^(n + 1) + 6 - (2^(n + 1) + (-1)^n + 3))/3 \
+&= (2^(n + 2) - (-1)^n + 3)/3 \
+&= (2^(n + 1) + 2(-1)^(n + 1) + 2^(n + 1) + (-1)^n + 3)/3 \
+&= (2^(n + 1) + 2(-1)^(n + 1) + 3S'_(n + 1))/3
+$
+
+Donc $cal(P)(n + 1)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*, S'_(n + 1) = (2^n + 2(-1)^n + 3S'_n)/3$, par le principe de récurrence.
+
+#v(1em)
+
+Pour $n in NN^*$, on note $cal(Q)(n)$ l'assertion "$S'_n = (2^n - (-1)^n)/3 + 1$". Démontrons par récurrence que $cal(Q)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$, on a $(2^1 - (-1))/3 + 1 = 2 = S'_1$. Donc $cal(Q)(1)$ est vraie.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(Q)(n)$ est vraie. Montrons que $cal(Q)(n + 1)$ est vraie.
+
+D'après le résultat précédent, on a $S'_(n + 1) = (2^n + 2(-1)^n + 3S'_n)/3$.
+
+Or, par hypothèse de récurrence, $S'_n = (2^n - (-1)^n)/3 + 1$.
+
+D'où $S'_(n + 1) = (2^n + 2(-1)^n + 3((2^n - (-1)^n)/3 + 1))/3 = (2^n + 2(-1)^n + 2^n - (-1)^n + 3)/3 = (2^(n + 1) + (-1)^n + 3)/3 = (2^(n + 1) - (-1)^(n + 1))/3 + 1$
+
+Donc $cal(Q)(n + 1)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*, S'_n = (2^n - (-1)^n)/3 + 1$, par le principe de récurrence.
 
 #align(center + bottom)[*Merci pour la lecture de ce devoir !*]
 
