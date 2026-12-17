@@ -1,11 +1,12 @@
 def BinL(n):
-    if n == 1:
-        return [1,1]
-    else:
-        L = BinL(n-1)
-        for i in range(len(L)-1):
-            L.insert(i * 2 + 1, L[i * 2] ^ L[i * 2 + 1])
-        return L
+    Ln1 = [1, 1]
+    for _ in range(n - 1):
+        Ln2 = [Ln1[0]]
+        for i in range(len(Ln1) - 1):
+            Ln2.append(Ln1[i] ^ Ln1[i + 1])
+            Ln2.append(Ln1[i + 1])
+        Ln1 = Ln2
+    return Ln1
 
 if __name__ == "__main__":
     for n in range(1, 10):

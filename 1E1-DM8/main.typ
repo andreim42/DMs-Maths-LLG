@@ -11,24 +11,34 @@
 = #olympiades #h(0.5em) La couleur des nombres
 
 ===
-Par récurrence immédiate, les entiers pair sont bleus et les entiers impairs sont rouges. $2016$ est donc bleu.
+Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$n$ est bleu s'il est pair et rouge s'il est impair". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
+
+- Initialisation : Pour $n = 1$, $1$ est impair et est colorié en rouge par définition. Donc $cal(P)(1)$ est vraie.
+
+- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
+
+Par hypothèse de récurrence, $n$ est bleu s'il est pair et rouge s'il est impair. Or $n + 1$ a la parité et la couleur opposées à celles de $n$ (d'après la troisième règle), donc $n + 1$ est bleu s'il est pair et rouge s'il est impair. Donc $cal(P)(n + 1)$ est vraie.
+
+- Conclusion : pour tout $n in NN^*$, $n$ est bleu s'il est pair et rouge s'il est impair, par le principe de récurrence.
+
+$2016$ étant pair, il est donc bleu.
 
 ===
-De même,  si $n$ est pair, alors $x+n$ est de la même couleur que $x$, sinon, $x+n$ est de la couleur inverse.
+De même, par une récurrence immédiate sur $n in NN$ (vraie pour $n = 0$ car $x + 0 = x$, et la couleur s'inverse à chaque ajout de $1$), si $n$ est pair, alors $x+n$ est de la même couleur que $x$, sinon, $x+n$ est de la couleur opposée.
 
 ===
 $2016/2015=1+1/2015$ \
 Or $2015$ est impair, donc rouge donc $1/2015$ l'est aussi. Donc $2016/2015$ est bleu.
 
 $4/13 = 1/(13/4)=1/(3+1/4)$\
-$4$ est pair, donc bleu, donc $3+1/4$ est rouge et $1/(3+1/4)$ aussi. Donc $4/13$ est rouge.
+$4$ est pair, donc bleu, donc $1/4$ est bleu. Comme $3$ est impair, $3+1/4$ est rouge et $1/(3+1/4)$ aussi. Donc $4/13$ est rouge.
 
 ===
 Les deux règles sont fausses. \
 Contre-exemple:
 
 - $3/2=1+1/2$ \
-$2$ est pair donc bleu, donc $3/2$ est rouge.
+$2$ est pair donc bleu, donc $1/2$ est bleu et $3/2 = 1 + 1/2$ est rouge.
 
 Or $3/2+3/2 = 6/2 = 3$\
 Or $3$ est impair, donc $3$ est rouge.
@@ -43,15 +53,13 @@ Or 4 est pair, donc bleu.
 La règle "La somme de deux nombres bleus est un nombre rouge" est fausse.
 
 ===
-
 $235/68=3+1/(2+1/(5+1/6))$ \
-$6$ et $2$ sont pairs donc bleus. \
-$5$ et $3$ sont impairs donc rouges. \
-Donc $5+1/6$ est rouge. \
-Donc $2+1/(5+1/6)$ est rouge. \
-Donc $3+1/(2+1/(5+1/6))$ est bleu. \
+$6$ est pair donc bleu, donc $1/6$ est bleu. \
+Comme $5$ est impair, $5+1/6$ est rouge, donc $1/(5+1/6)$ est rouge. \
+Comme $2$ est pair, $2+1/(5+1/6)$ est rouge, donc $1/(2+1/(5+1/6))$ est rouge. \
+Enfin, comme $3$ est impair, $3+1/(2+1/(5+1/6))$ est bleu. \
 Donc $235/68$ est bleu.
-#pagebreak()
+
 ===
 #etapes-algo(
   columns: (auto, 1.5cm, 1.5cm, 1.5cm, 1.5cm),
@@ -62,12 +70,25 @@ Donc $235/68$ est bleu.
   [Itération n°1], [$68$], [$31$], [$3$], [$3$], 
   [Itération n°2], [$31$], [$6$], [$5$], [$2$],  
   [Itération n°3], [$6$], [$1$], [$10$], [$5$], 
-  [Itération n°4], [$1$], [$0$], [$10$], [$6$],  
+  [Itération n°4], [$1$], [$0$], [$16$], [$6$],  
 )
 _(Note: La colonne *$r$* n'est pas incluse car elle est égale à *$b$*)_
 
-L'algorithme calcule à chaque fois le quotient de la division euclidienne de *$a$* et *$b$*.
-Il inverse ensuite la fraction : *$a$* prend la valeur de *$b$* et *$b$* prend la valeur du reste, de manière à avoir toujours une fraction supérieure à $1$.
+En sortie de boucle, $c = 16$ est pair, donc l'algorithme affiche "fraction Bleue".
+
+#underline[Terminaison :]
+
+$b$ prend la valeur du reste de la division euclidienne de $a$ par $b$ à chaque itération, ce dernier est toujours strictement plus petit que $b$. Donc les valeurs de $b$ décroissent à chaque itération. Or, il n'existe pas de suite d'entiers positifs strictement décroissante, donc l'algorithme termine bien.
+
+#underline[Correction :]
+
+L'algorithme calcule à chaque fois le quotient $q$ et le reste $r$ de la division euclidienne de $a$ par $b$ (donc $a/b = q + r/b$), puis inverse la fraction : $a$ prend la valeur de $b$ et $b$ prend la valeur de $r$.
+- Tant que $r != 0$, d'après la question 2 et la règle de l'inverse, $a/b$ et $b/r$ ont la même couleur si $q$ est pair, et des couleurs opposées si $q$ est impair.
+- À la dernière itération ($r = 0$), la fraction vaut l'entier $q in NN^*$, qui est bleu si $q$ est pair et rouge sinon.
+
+La couleur de la fraction de départ ne dépend donc que de la parité de la somme $c$ de tous les quotients : elle est bleue si $c$ est pair, rouge sinon.
+
+#pagebreak()
 
 ===
 $
@@ -79,9 +100,12 @@ $
 &= 1/(1+1/(5+1/(1+129/145))) \
 &= 1/(1+1/(5+1/(1+1/(145/129)))) \
 &= 1/(1+1/(5+1/(1+1/(1+16/129)))) \
+$
+$
 &= 1/(1+1/(5+1/(1+1/(1+1/(129/16))))) \
 &= 1/(1+1/(5+1/(1+1/(1+1/(8+1/16))))) \
 $
+
 La somme des quotients de chaque division nous donne $1+5+1+1+8+16=32$. Or $32$ est pair, donc $1515/1789$ est bleu. 
 
 = #olympiades #h(0.5em) Intercaler la somme
@@ -102,7 +126,7 @@ $L_11 = [$#L11.map(n => $#n$).join(", ")$]$
 
 ===
 ====
-Lorsque l'on intercale la somme de deux nombres dans la suite, on ajoute un nouveau nombre après chaque nombre de la suite, sauf le dernier.
+Lorsque l'on intercale la somme de deux nombres dans la liste, on ajoute un nouveau nombre après chaque nombre de la liste, sauf le dernier.
 
 On a donc $N_(n+1) = N_n + N_n - 1 = 2N_n - 1$
 
@@ -126,15 +150,15 @@ Déterminons la somme $S_n$ des éléments de la liste $L_n$ pour $n in NN^*$.
 
 Montrons que pour tout $n in NN^*$, $S_(n + 1) = 3 S_n - 2$.
 
-Soit $n in NN^*$, on note les éléments de $L_n$ par la suite $(a_n)_(n in NN)$.
+Soit $n in NN^*$, on note les éléments de $L_n$ par la suite $(a_j)_(j in NN^*)$.
 
-On remarque que pour $L_(n + 1) = [a_1, #text[*$a_1 + a_2$*], a_2, #text[*$a_2 + a_3$*], dots, a_(n - 1), #text[*$a_(n - 1) + a_n$*], a_n]$,
+On remarque que pour $L_(n + 1) = [a_1, #text[*$a_1 + a_2$*], a_2, #text[*$a_2 + a_3$*], dots, a_(N_n - 1), #text[*$a_(N_n - 1) + a_(N_n)$*], a_(N_n)]$,
 
-on peut écrire $S_(n + 1) = (a_1 + a_2 + dots + a_n) + (a_1 + a_2) + (a_2 + a_3) + dots + (a_(n - 1) + a_n)$
+on peut écrire $S_(n + 1) = (a_1 + a_2 + dots + a_(N_n)) + (a_1 + a_2) + (a_2 + a_3) + dots + (a_(N_n - 1) + a_(N_n))$
 
-par téléscopage, on a $S_(n + 1) = (a_1 + a_2 + dots + a_n) + 2(a_1 + a_2 + dots + a_n) - (a_1 + a_n)$
+En regroupant les termes, on a $S_(n + 1) = (a_1 + a_2 + dots + a_(N_n)) + 2(a_1 + a_2 + dots + a_(N_n)) - (a_1 + a_(N_n))$
 
-Or, $S_n = a_1 + a_2 + dots + a_n$, donc $S_(n + 1) = 3S_n - (1 + 1) = 3S_n - 2$ car $a_1 = a_n = 2$ pour tout $n in NN^*$.
+Or, $S_n = a_1 + a_2 + dots + a_(N_n)$, donc $S_(n + 1) = 3S_n - (1 + 1) = 3S_n - 2$ car $a_1 = a_(N_n) = 1$ pour tout $n in NN^*$.
 
 On a $S_1 = 2$ et $S_(n + 1) = 3S_n - 2$
 
@@ -156,29 +180,27 @@ On pose $M_0 = 1$.
 Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "Pour tout $(a, b) in L_(n)$ avec $a, b$ consécutifs, $a + b <= M_(n-1) + M_n$ et il existe deux entiers consécutifs dans $L_(n)$ qui forment la paire ${M_(n - 1), M_n}$".
 Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
 
-- Initialisation : Pour $n = 1$, on a $L_1 = [1, 1]$ et $L_2 = [1, 2, 1]$, donc on a $M_(n - 1) = 1$ et $M_n = 1$, on trouve bien la paire ${1, 1}$ dans $L_1$ et $1 + 1 <= 1 + 1$.
+- Initialisation : Pour $n = 1$, on a $L_1 = [1, 1]$, $M_0 = 1$ et $M_1 = 1$. On trouve bien la paire ${1, 1}$ dans $L_1$ et $1 + 1 <= 1 + 1$.
 
 - Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
 
 Par hypothèse de récurrence, on sait que pour tout $(a, b) in L_n$ avec $a, b$ consécutifs, on a $a + b <= M_(n - 1) + M_n$ et qu'il existe deux entiers consécutifs dans $L_n$ qui forment la paire ${M_(n - 1), M_n}$.
 
-Notons les éléments de $L_n$ par la suite entière $(a_n)_(n in NN^*)$.
-Sans perte de généralité, supposons que la paire ${M_(n-1), M_n}$ est formé au rang $k$ et $k + 1$ de manière à ce que $a_k = M_n$ et $a_(k + 1) = M_(n + 1)$ (l'ordre n'est pas important ici).
-On a donc : $L_n = [a_1, a_2, dots, a_k, a_(k + 1), dots, a_n]$.
+Notons les éléments de $L_n$ par la suite entière $(a_j)_(j in NN^*)$.
+Sans perte de généralité, supposons que la paire ${M_(n-1), M_n}$ est formé au rang $k$ et $k + 1$ de manière à ce que $a_k = M_n$ et $a_(k + 1) = M_(n - 1)$ (l'ordre n'est pas important ici).
+On a donc : $L_n = [a_1, a_2, dots, a_k, a_(k + 1), dots, a_N_n]$.
 
-On a donc que $forall i in int(0, n - 1), a_i + a_(i+1) <= M_(n-1) + M_n = a_k + a_(k + 1)$
+On a donc que $forall i in int(1, N_n - 1), a_i + a_(i+1) <= M_(n-1) + M_n = a_k + a_(k + 1)$
 
-On a aussi que $L_(n+1) = [a_1, a_1 + a_2, a_2, dots, a_k, a_k + a_(k+1), a_(k + 1), dots, a_(n-1) + a_n, a_n]$.
+On a aussi que $L_(n+1) = [a_1, a_1 + a_2, a_2, dots, a_k, a_k + a_(k+1), a_(k + 1), dots, a_(N_n-1) + a_N_n, a_N_n]$.
 
-Or, $forall i in int(1, n - 1), a_i + a_(i+1) <= a_k + a_(k + 1)$ et puisque $(a_n)_(n in NN^*)$ est une suite entière.
+Or, $forall i in int(1, N_n - 1), a_i + a_(i+1) <= a_k + a_(k + 1)$, et puisque $(a_j)_(j in NN^*)$ est une suite d'entiers positifs, on a aussi que $forall i in int(1, N_n), a_i <= M_n <= M_n + M_(n - 1) = a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
 
-On a aussi que $forall i in int(0, n - 1), a_i <= a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
+Donc $M_(n + 1) = a_k + a_(k + 1) = M_n + M_(n-1)$ (et $M_n = a_k$).
 
-Donc $M_(n + 1) = a_k + a_(k + 1) = M_n + M_(n+1)$ (et $M_n = a_k$).
+Or, toute paire d'éléments consécutifs dans $L_(n + 1)$ est soit de la forme $(a_i, a_i + a_(i + 1))$, soit de la forme $(a_i + a_(i + 1), a_(i + 1))$ avec $i in int(1, N_n - 1)$.
 
-Or, toute paire d'éléments consécutifs dans $L_(n + 1)$ est soit de la forme $(a_i, a_i + a_(i + 1))$, soit de la forme $(a_i + a_(i + 1), a_(i + 1))$ avec $i in int(1, n - 1)$.
-
-Pour $i in int(1, n - 1)$, on a $forall j in int(1, n), a_j <= M_n$ et $a_i + a_(i + 1) <= M_(n - 1) + M_n = M_(n + 1)$, la somme des deux éléments d'une telle paire vaut donc au plus $M_n + M_(n + 1)$.
+Pour $i in int(1, N_n - 1)$, on a $forall j in int(1, N_n), a_j <= M_n$ et $a_i + a_(i + 1) <= M_(n - 1) + M_n = M_(n + 1)$, la somme des deux éléments d'une telle paire vaut donc au plus $M_n + M_(n + 1)$.
 
 De plus, les termes $a_k$ et $a_k + a_(k + 1)$ sont consécutifs dans $L_(n + 1)$ et forment bien la paire ${M_n, M_(n + 1)}$.
 
@@ -188,40 +210,10 @@ Donc $cal(P)(n + 1)$ est vraie.
 donc $M_(n + 1) = M_n + M_(n - 1)$ ($star$).
 
 ====
-Soit $phi = (1 + sqrt(5))/2$ et $overline(phi) = (1 + sqrt(5))/2$.
-Soit $a, b in RR$. Soit la suite $(u_n)_(n in NN^*)$ de terme général $u_n = a phi^n + b overline(phi)^n$.
+Soit $phi = (1 + sqrt(5))/2$ et $overline(phi) = (1 - sqrt(5))/2$.
+Soient $a, b in RR$, et $(u_n)_(n in NN^*)$ la suite de terme général $u_n = a phi^n + b overline(phi)^n$.
 
-Démontrons que pour tout $n in NN^*$, on a $u_(n + 2) = u_(n + 1) + u_n$.
-
-On a $u_1 = a phi + b overline(phi)$ et $u_2 = a phi^2 + b overline(phi)^2$.
-
-Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$u_(n + 2) = u_(n + 1) + u_n$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
-
-- Initialisation : Pour $n = 1$, d'une part on a :
-
-$
-u_3 &= a phi^3 + b overline(phi)^3 \
-&= a((1 + sqrt(5))/2)^3 + b((1 - sqrt(5))/2)^3 \
-&= a((1 + 3sqrt(5) + 15 + 5sqrt(5))/8) + b((1 - 3sqrt(5) + 15 - 5sqrt(5))/8) \
-&= a((16 + 8sqrt(5))/8) + b((16 - 8sqrt(5))/8) \
-&= a(2 + sqrt(5)) + b(2 - sqrt(5)) \
-$. 
-
-De plus,
-$
-u_1 + u_2 &= a phi + b overline(phi) + a phi^2 + b overline(phi)^2 \
-&= a phi (phi + 1) + b overline(phi)(overline(phi) + 1) \
-&= a((1+sqrt(5))/2)((1+sqrt(5))/2+1) + b((1-sqrt(5))/2)((1-sqrt(5))/2+1) \
-&= a ((1+sqrt(5))(3+sqrt(5)))/4 + b ((1-sqrt(5))(3-sqrt(5)))/4 \
-&= a (3 + sqrt(5) + 3sqrt(5) + 5)/4 + b (3 - sqrt(5) - 3sqrt(5) + 5)/4 \
-&= a (8 + 4sqrt(5))/4 + b (8 - 4sqrt(5))/4 \
-&= a (2 + sqrt(5)) + b (2 - sqrt(5)) \
-&= u_3 \
-$
-
-Donc $cal(P)(1)$ est vraie.
-
-- Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
+Soit $n in NN^*$. Montrons que $u_(n + 2) = u_(n + 1) + u_n$.
 
 On remarque que :
 $
@@ -234,19 +226,15 @@ $
 
 On a donc :
 $
-u_(n + 3) &= a phi^(n + 3) + b overline(phi)^(n + 3) \
-&= a phi^(n + 1) phi^2 + b overline(phi)^(n + 1) overline(phi)^2 \
-&= a phi^(n + 1) (phi + 1) + b overline(phi)^(n + 1) (overline(phi) + 1) \
-&= a phi^(n + 2) + a phi^(n + 1) + b overline(phi)^(n + 2) + b overline(phi)^(n + 1) \
-&= (a phi^(n + 2) + b overline(phi)^(n + 2)) + (a phi^(n + 1) + b overline(phi)^(n + 1)) \
-&= u_(n + 2) + u_(n + 1)
+u_(n + 2) &= a phi^(n + 2) + b overline(phi)^(n + 2) \
+&= a phi^n phi^2 + b overline(phi)^n overline(phi)^2 \
+&= a phi^n (phi + 1) + b overline(phi)^n (overline(phi) + 1) \
+&= a phi^(n + 1) + a phi^n + b overline(phi)^(n + 1) + b overline(phi)^n \
+&= (a phi^(n + 1) + b overline(phi)^(n + 1)) + (a phi^n + b overline(phi)^n) \
+&= u_(n + 1) + u_n
 $
 
-Donc $cal(P)(n + 1)$ est vraie.
-
-- Conclusion : pour tout $n in NN^*, u_(n + 2) = u_(n + 1) + u_n$ par le principe de récurrence.
-
-Donc pour tous $a, b in RR$ la suite $(u_n)_(n in NN^*)$ vérifie la relation du ($star$).
+Donc, pour tous $a, b in RR$, la suite $(u_n)_(n in NN^*)$ vérifie la relation ($star$).
 
 ====
 Soient $a, b in RR$. On a :
@@ -280,6 +268,8 @@ cases(
   a - b = 1/sqrt(5),
   a + b = 1
 ) \
+$
+$
 &<==> cases(
   a = b + 1/sqrt(5),
   b + 1/sqrt(5) + b = 1
@@ -293,15 +283,15 @@ cases(
   b = (sqrt(5) - 1)/(2sqrt(5))
 ) \
 &<==> cases(
-  a = (sqrt(5) + 1)/(2sqrt(5)) = (5 + sqrt(5))/2,
-  b = (sqrt(5) - 1)/(2sqrt(5)) = (5 - sqrt(5))/2
+  a = (sqrt(5) + 1)/(2sqrt(5)) = (5 + sqrt(5))/10,
+  b = (sqrt(5) - 1)/(2sqrt(5)) = (5 - sqrt(5))/10
 ) \
 $
 
-Donc $S = {((5 + sqrt(5))/2, (5 - sqrt(5))/2)}$.
+Donc $S = {((5 + sqrt(5))/10, (5 - sqrt(5))/10)}$.
 
 ====
-On traitera ici de la suite $(u_n)_(n in NN^*)$ de terme général $u_n = ((5 + sqrt(5))/2) phi^n + ((5 - sqrt(5))/2) overline(phi)^n$.
+On traitera ici de la suite $(u_n)_(n in NN^*)$ de terme général $u_n = ((5 + sqrt(5))/10) phi^n + ((5 - sqrt(5))/10) overline(phi)^n$.
 
 Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$u_n = M_n$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
 
@@ -326,12 +316,13 @@ Voici une fonction BinL(n) qui renvoie la liste $L'_n$
 ]
 
 ====
-$S'_n$ représente le nombre de $1$ dans la liste $L_n$. En effet, l'opération $xor$ n'est défini que sur ${0, 1}$ et a des valeurs dans ${0, 1}$. Donc seuls les $1$ comptent pour le calcul de la somme.
+$S'_n$ représente le nombre d'entiers impairs dans la liste $L_n$ (et le nombre de $1$ dans $L'_n$). En effet, la somme binaire correspond à l'addition modulo $2$ et $L'_1 = L_1 = [1, 1]$ : par récurrence immédiate, chaque terme de $L'_n$ vaut $1$ si le terme correspondant de $L_n$ est impair, et $0$ s'il est pair.
 
 ====
 Pour $n in NN^*$, on note $cal(P)(n)$ l'assertion "$S'_(n + 1) = (2^n + 2(-1)^n + 3S'_n)/3$". Démontrons par récurrence que $cal(P)(n)$ est vraie pour tout $n in NN^*$.
 
-- Initialisation : Pour $n = 1$, on a $L'_1 = [1, 1]$ donc $S'_1 = 2$. Donc $(2^1 + 2(-1) + 3 times 2)/3 = 2$ De plus $L'_2 = [1, 0, 1]$ donc $S'_2 = 2 = (2^1 + 2(-1) + 3 times 2)/3$. Donc $cal(P)(1)$ est vraie.
+- Initialisation : Pour $n = 1$, on a $L'_1 = [1, 1]$ donc $S'_1 = 2$. Donc $(2^1 + 2(-1) + 3 times 2)/3 = 2$.
+De plus $L'_2 = [1, 0, 1]$ donc $S'_2 = 2 = (2^1 + 2(-1) + 3 times 2)/3$. Donc $cal(P)(1)$ est vraie.
 
 - Hérédité : Soit $n in NN^*$. Supposons que $cal(P)(n)$ est vraie. Montrons que $cal(P)(n + 1)$ est vraie.
 
@@ -339,7 +330,7 @@ D'après le *3.b* (la preuve reste la même pour l'opération binaire car seul l
 
 Donc, d'après la *6.b*, le nombre de zéros dans $L'_n$ vaut $N_0 = N_n - S'_n = 2^(n - 1) + 1 - S'_n$ puisque $S'_n$ représente le nombre de $1$ et que notre liste prend des valeurs dans ${0, 1}$.
 
-On sait qu'un $1$ ne peut être engendré que par un $1$ et un $0$ (ou un $0$ et un $1$). De plus, il n'existera aucun rang $n$ où on trouvera dans $L'_n$ un couple d'entiers consécutifs $(0, 0)$, puisque $L'_1 = [1, 1]$ et qu'un $0$ n'est inséré qu'entre deux $1$ identiques (puisque $1 xor 1 = 0$), alors que les extrémités de $L'_n$ valent toujours $1$.
+On sait qu'un $1$ ne peut être engendré que par un $1$ et un $0$ (ou un $0$ et un $1$). De plus, il n'existera aucun rang $n$ où on trouvera dans $L'_n$ un couple d'entiers consécutifs $(0, 0)$, puisque $L'_1 = [1, 1]$ et qu'un $0$ n'est inséré qu'entre deux $1$ identiques (puisque $1 xor 1 = 0$) ou deux $0$, alors que les extrémités de $L'_n$ valent toujours $1$.
 
 Donc, dans une liste $L'_(n + 1)$ tous les $0$ engendreront *deux* $1$ (car il n'y a pas de couple $(0, 0)$ à gauche mais aussi à droite), donc $S'_(n + 1) = S'_n + 2N_0 = S'_n + 2(2^(n - 1) + 1 - S'_n) = 2^n + 2 - S'_n$.
 

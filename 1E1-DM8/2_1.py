@@ -1,10 +1,12 @@
 def L(n):
-    if n == 1:
-        return [1, 1]
-    Ln = L(n - 1)
-    for i in range(len(Ln) - 1):
-        Ln.insert(i * 2 + 1, Ln[i * 2] + Ln[i * 2 + 1])
-    return Ln
+    Ln1 = [1, 1]
+    for _ in range(n - 1):
+        Ln2 = [Ln1[0]]
+        for i in range(len(Ln1) - 1):
+            Ln2.append(Ln1[i] + Ln1[i + 1])
+            Ln2.append(Ln1[i + 1])
+        Ln1 = Ln2
+    return Ln1
 
 if __name__ == "__main__":
     L11 = L(11)
