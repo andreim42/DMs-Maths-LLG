@@ -245,7 +245,3 @@
     )
   ]
 }
-
-#let int(a, b) = {
-  text[$⟦$] + a + text[$,$] +  b + text[$⟧$]
-}

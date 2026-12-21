@@ -190,17 +190,17 @@ Notons les éléments de $L_n$ par la suite entière $(a_j)_(j in NN^*)$.
 Sans perte de généralité, supposons que la paire ${M_(n-1), M_n}$ est formé au rang $k$ et $k + 1$ de manière à ce que $a_k = M_n$ et $a_(k + 1) = M_(n - 1)$ (l'ordre n'est pas important ici).
 On a donc : $L_n = [a_1, a_2, dots, a_k, a_(k + 1), dots, a_N_n]$.
 
-On a donc que $forall i in int(1, N_n - 1), a_i + a_(i+1) <= M_(n-1) + M_n = a_k + a_(k + 1)$
+On a donc que $forall i in [|1, N_n - 1|], a_i + a_(i+1) <= M_(n-1) + M_n = a_k + a_(k + 1)$
 
 On a aussi que $L_(n+1) = [a_1, a_1 + a_2, a_2, dots, a_k, a_k + a_(k+1), a_(k + 1), dots, a_(N_n-1) + a_N_n, a_N_n]$.
 
-Or, $forall i in int(1, N_n - 1), a_i + a_(i+1) <= a_k + a_(k + 1)$, et puisque $(a_j)_(j in NN^*)$ est une suite d'entiers positifs, on a aussi que $forall i in int(1, N_n), a_i <= M_n <= M_n + M_(n - 1) = a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
+Or, $forall i in [|1, N_n - 1|], a_i + a_(i+1) <= a_k + a_(k + 1)$, et puisque $(a_j)_(j in NN^*)$ est une suite d'entiers positifs, on a aussi que $forall i in [|1, N_n|], a_i <= M_n <= M_n + M_(n - 1) = a_k + a_(k + 1)$. Donc le terme $a_k + a_(k + 1)$ majore bien tous les autres termes de $L_(n + 1)$ et est bien atteint.
 
 Donc $M_(n + 1) = a_k + a_(k + 1) = M_n + M_(n-1)$ (et $M_n = a_k$).
 
-Or, toute paire d'éléments consécutifs dans $L_(n + 1)$ est soit de la forme $(a_i, a_i + a_(i + 1))$, soit de la forme $(a_i + a_(i + 1), a_(i + 1))$ avec $i in int(1, N_n - 1)$.
+Or, toute paire d'éléments consécutifs dans $L_(n + 1)$ est soit de la forme $(a_i, a_i + a_(i + 1))$, soit de la forme $(a_i + a_(i + 1), a_(i + 1))$ avec $i in [|1, N_n - 1|]$.
 
-Pour $i in int(1, N_n - 1)$, on a $forall j in int(1, N_n), a_j <= M_n$ et $a_i + a_(i + 1) <= M_(n - 1) + M_n = M_(n + 1)$, la somme des deux éléments d'une telle paire vaut donc au plus $M_n + M_(n + 1)$.
+Pour $i in [|1, N_n - |]$, on a $forall j in [|1, N_n|], a_j <= M_n$ et $a_i + a_(i + 1) <= M_(n - 1) + M_n = M_(n + 1)$, la somme des deux éléments d'une telle paire vaut donc au plus $M_n + M_(n + 1)$.
 
 De plus, les termes $a_k$ et $a_k + a_(k + 1)$ sont consécutifs dans $L_(n + 1)$ et forment bien la paire ${M_n, M_(n + 1)}$.
 
