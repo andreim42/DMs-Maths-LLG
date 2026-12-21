@@ -219,18 +219,10 @@ La probabilité de choisir un nombre heureux inférieur à $10 space 000$ est de
       caption: [Graphe fonctionnel de l'algorithme pour les 300 premiers entiers \ (on remarque bien qu'il n'existe pas de nœud de degré sortant vers un nœud différent nul hormis pour le puits $1$)]
     )
   ]
+  #v(10%)
+  #align(center)[_Andrei_ : on veut $+$ de DM d'algorithmique Madame svp #emoji.hands.folded#emoji.hands.folded]
 
-  #v(2%)
 
-  #align(center + bottom)[*Merci pour la lecture de ce devoir !*]
-
-  #align(center + bottom)[_Andrei_ : on veut $+$ de DM d'algorithmique Madame svp #emoji.hands.folded#emoji.hands.folded]
-
-  #align(center + bottom)[
-  L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-  ]
-
-  #v(3%)
 ]
 
 ]

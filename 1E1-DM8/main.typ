@@ -1,4 +1,4 @@
-#import "../templates/dm.typ": dm, olympiades, etapes-algo, code, int
+#import "../templates/dm.typ": dm, olympiades, etapes-algo, code
 
 #dm(
   titre: "Divers",
@@ -372,10 +372,5 @@ Donc $cal(Q)(n + 1)$ est vraie.
 
 - Conclusion : pour tout $n in NN^*, S'_n = (2^n - (-1)^n)/3 + 1$, par le principe de récurrence.
 
-#align(center + bottom)[*Merci pour la lecture de ce devoir !*]
-
-#align(center + bottom)[
-L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]
 
 ]

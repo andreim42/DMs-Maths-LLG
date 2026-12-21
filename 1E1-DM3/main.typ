@@ -226,12 +226,5 @@ Donc $u^p in ZZ[sqrt(2)]$ et $k times u^p in ZZ[sqrt(2)]$ (par stabilité de la 
 
 Donc $ZZ[sqrt(2)]$ est dense dans $RR$.
 
-#v(5%)
-
-#align(center)[*Merci pour la lecture de ce devoir !*]
-
-#align(center)[#align(bottom)[
-L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]]
 
 ]

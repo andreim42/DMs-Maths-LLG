@@ -398,10 +398,5 @@ Récapitulons les résultats obtenus grâce à toutes les questions intermédiai
   [> 23], [], [Non ! cf *2.b)*]
 )
 
-#align(center)[*Merci pour la lecture de ce devoir !*]
-
-#align(center)[#align(bottom)[
-L'ensemble de nos devoirs maison, fichiers pdf et codes seront disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]]
 
 ]

@@ -344,10 +344,5 @@ Ainsi:
 
 - si $q = 0$, alors $p = 0$ et les deux racines sont confondues : $X_1 = X_2 = 0$, donc $(E_1)$ n'admet qu'une racine d'ordre $3$ qui est $0$.
 
-#align(center + bottom)[*Merci pour la lecture de ce devoir !*]
-
-#align(center + bottom)[
-L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]
 
 ]

@@ -307,12 +307,4 @@ On peut en conclure que le lieu des coins de $Q_T$ est la réunion des ensembles
 #import "figures.typ": exemple14b
 #exemple14b()
 
-#v(1em)
-
-#align(center)[*Merci pour la lecture de ce devoir !*]
-
-#align(center + bottom)[
-L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]
-
 ]

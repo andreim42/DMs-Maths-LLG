@@ -415,12 +415,4 @@ Ainsi au moins l'une des deux fractions vérifie l'inégalité recherchée.
 *Conclusion :*
 Il existe une fraction $a/b in cal(F)_n$ telle que : $|alpha - a/b| < 1/b(n+1)$
 
-#v(5%)
-
-#align(center)[*Merci pour la lecture de ce devoir !*]
-
-#align(center + bottom)[
-L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]
-
 ]

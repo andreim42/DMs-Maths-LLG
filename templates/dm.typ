@@ -163,6 +163,12 @@
     }
 
     body
+
+    align(center + bottom)[*Merci pour la lecture de ce devoir !*]
+
+    align(center + bottom)[
+    L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
+]
 }
 
 #let defunc(name, from, to, var, image) = box(

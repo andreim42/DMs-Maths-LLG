@@ -224,8 +224,5 @@ $f_(a, b)(y) = y + (k - (2 - k))/2 = y + (2k - 2)/2 = y + k - 1 = y + 1 - y + x 
 
 Donc on a bien $f_(a, b)(x) = y$ et $f_(a, b)(y) = x$. Ainsi, $x$ et $y$ sont bien échangeables.
 
-#align(center)[#align(bottom)[
-L'ensemble de nos devoirs maison, fichiers PDF et codes sont disponibles sur : \ #link("https://github.com/andreim42/DMs-Maths-LLG")
-]]
 
 ]
